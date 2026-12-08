@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light only">
-  <title>Fastify Mini-Course</title>
-  <meta name="description" content="Learn Fastify quickly with actionable lessons, real-world techniques, and confidence-building skills to create robust backends efficiently. Master Fastify and streamline your development process today.">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>Fastify Mini-Course — Become a proficient Fastify developer in 5 days</title>
+  <meta name="description" content="Learn Fastify quickly with actionable lessons, real-world techniques, and confidence-building skills to create robust backends efficiently. A free 5-day email course by a Fastify core maintainer.">
   <meta property="og:site_name" content="Fastify Mini-Course">
   <meta property="og:title" content="Fastify Mini-Course">
   <meta property="og:type" content="website">
@@ -16,73 +17,232 @@
   <meta property="og:image:height" content="800">
   <meta property="og:url" content="https://fastifyminicourse.com">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://fastifyminicourse.com/">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400&family=Roboto:wght@700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <main>
-    <section class="card hero">
-      <div class="col">
-        <h1>Become a Proficient Fastify Developer in Just 5&nbsp;Days</h1>
-        <img class="cover" src="assets/images/image01.jpg" width="500" height="500" alt="The Fastify Mini-Course: 5 concise lessons, delivered daily">
-        <form class="kit-form" action="https://app.kit.com/forms/7699810/subscriptions" method="post">
-          <input type="email" name="email_address" placeholder="Enter your email here" aria-label="Email address" maxlength="128" required>
-          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit">Start Learning Fastify Today!</button>
-          <p class="form-error" role="alert" hidden></p>
-        </form>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Fastify Mini-Course home">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        Fastify Mini-Course
+      </a>
+      <a class="btn btn-small" href="#signup">Get lesson #1</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free 5-day email course</p>
+          <h1>Become a proficient <span class="hl">Fastify</span> developer in just 5&nbsp;days</h1>
+          <p class="lead">Five short, hands-on lessons delivered straight to your inbox. Learn the patterns that Fastify’s own maintainers use to build fast, robust Node.js backends.</p>
+
+          <form class="kit-form inline" action="https://app.kit.com/forms/7699810/subscriptions" method="post">
+            <label class="sr-only" for="hero-email">Email address</label>
+            <input id="hero-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" maxlength="128" required>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit">Start learning today <span aria-hidden="true">→</span></button>
+            <p class="form-error" role="alert" hidden></p>
+          </form>
+          <p class="fineprint">100% free · One lesson per day · Unsubscribe anytime</p>
+        </div>
+
+        <figure class="code-window" aria-label="Fastify code example">
+          <div class="code-bar">
+            <span></span><span></span><span></span>
+            <em>day-1/server.js</em>
+          </div>
+<pre><code><span class="k">import</span> Fastify <span class="k">from</span> <span class="s">'fastify'</span>
+
+<span class="k">const</span> app = <span class="f">Fastify</span>({ logger: <span class="k">true</span> })
+
+app.<span class="f">get</span>(<span class="s">'/hello/:name'</span>, {
+  schema: {
+    params: {
+      type: <span class="s">'object'</span>,
+      properties: { name: { type: <span class="s">'string'</span> } }
+    }
+  }
+}, <span class="k">async</span> (request) =&gt; {
+  <span class="k">return</span> { hello: request.params.name }
+})
+
+<span class="k">await</span> app.<span class="f">listen</span>({ port: <span class="n">3000</span> })</code></pre>
+          <div class="code-term"><span class="c">$</span> curl localhost:3000/hello/you<br><span class="ok">{"hello":"you"}</span></div>
+        </figure>
       </div>
-      <div class="col">
-        <h2>Why this course?</h2>
-        <p><strong>1. Save Time</strong>: Master Fastify quickly with focused, actionable lessons.</p>
-        <p><strong>2. Real-World Skills</strong>: Learn techniques you can immediately apply in your projects.</p>
-        <p><strong>3. Confidence</strong>: Go from curious to confident in building robust backends.</p>
 
-        <h2>About the Author</h2>
-        <p>My name is Manuel. I have worked as a backend developer for 16+ years. Since 2019, I have been a core maintainer of Fastify and co-authored the <a href="https://a.co/d/7D0Nu2U">Fastify book</a> and the <a href="https://a.co/d/8D9ncyC">Node.js Cookbook</a>. I am also a blog writer at <a href="https://backend.cafe/">backend.cafe</a>.</p>
+      <ul class="wrap proof" aria-label="About the author">
+        <li><strong>Since 2019</strong><span>Fastify core maintainer</span></li>
+        <li><strong>16+ years</strong><span>building backends</span></li>
+        <li><strong>2 books</strong><span>Fastify &amp; Node.js Cookbook</span></li>
+      </ul>
+    </section>
 
-        <div class="slideshow" aria-label="Testimonials">
-          <img src="assets/images/slideshow01-ac375b4d.jpg" width="900" height="900" alt="Testimonial by Michela Bertaina, Head of Community at Codemotion: “Manuel and fastify are an explosive couple: for the Codemotion conference in Milan 2023 he created a workshop that allowed us to learn in just 2 hours how to automate thanks to a telegram bot the process of team retrospective archiving the data in Google Sheet”" class="active">
-          <img src="assets/images/slideshow01-c8cc9590.jpg" width="900" height="900" alt="Testimonial by Luciano Mammino, Author of “Node.js Design Patterns”: “Fastify is a true gem in the Node.js landscape: a framework that offers both rapid development and impressive performance.”" loading="lazy">
+    <!-- WHY -->
+    <section class="section" id="why">
+      <div class="wrap">
+        <p class="kicker">Why this course?</p>
+        <h2>Skip the trial and error. Learn what actually matters.</h2>
+        <div class="features">
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>Save time</h3>
+            <p>Master Fastify quickly with focused, actionable lessons. Each one takes minutes, not hours.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>
+            </div>
+            <h3>Real-world skills</h3>
+            <p>Learn techniques you can immediately apply in your projects, backed by runnable code examples.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+            </div>
+            <h3>Confidence</h3>
+            <p>Go from curious to confident in building robust, well-structured backends with Fastify.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="card details">
-      <h2 class="center">Want to make sure this free email course is “worth it” before you sign-up?</h2>
-      <p class="center">By signing up, you’ll get:</p>
-      <ul class="days">
-        <li><span class="day">Day 1:</span> <strong>3 Steps To Go From Zero To One With Fastify</strong>—create a route, access and validate request input, and connect to a real database.</li>
-        <li><span class="day">Day 2:</span> <strong>3 Simple Upgrades To Scale</strong>—split your code using plugins, use encapsulation to isolate different parts of your application, and use decorators.</li>
-        <li><span class="day">Day 3:</span> <strong>3 Mistakes Most People Make Using Fastify</strong>—and how to fix them.</li>
-        <li><span class="day">Day 4:</span> <strong>3 Essential Fastify Plugins</strong>—the essential plugins you should know and use in almost any application.</li>
-        <li><span class="day">Day 5:</span> <strong>3 Hidden Benefits Of Using Fastify</strong>—Fastify is not just about code, unlock these 3 hidden benefits by learning it.</li>
-      </ul>
-      <form class="kit-form" action="https://app.kit.com/forms/7699810/subscriptions" method="post">
-        <input type="email" name="email_address" placeholder="Enter your email here" aria-label="Email address" maxlength="128" required>
-        <input type="text" name="fields[first_name]" placeholder="Name" aria-label="Name" maxlength="128">
-        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Send Me Lesson #1</button>
-        <p class="form-error" role="alert" hidden></p>
-      </form>
+    <!-- CURRICULUM -->
+    <section class="section alt" id="curriculum">
+      <div class="wrap">
+        <p class="kicker">The curriculum</p>
+        <h2>Want to make sure it’s “worth it” before you sign up?</h2>
+        <p class="section-lead">Here is exactly what lands in your inbox, one lesson per day:</p>
 
-      <ul class="icons">
-        <li><a href="https://x.com/ManuEomm" aria-label="X">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a></li>
-        <li><a href="https://github.com/Eomm" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
-        </a></li>
-        <li><a href="https://stackoverflow.com/users/3309466/manuel-spigolon?tab=profile" aria-label="Stack Overflow">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.725 0l-1.72 1.277 6.39 8.588 1.716-1.277L15.725 0zm-3.94 3.418l-1.369 1.644 8.225 6.85 1.369-1.644-8.225-6.85zm-3.15 4.465l-.905 1.94 9.702 4.517.904-1.94-9.701-4.517zm-1.85 4.86l-.44 2.093 10.473 2.201.44-2.092-10.473-2.203zM1.89 15.47V24h19.19v-8.53h-2.133v6.397H4.021v-6.396H1.89zm4.265 2.133v2.13h10.66v-2.13H6.154Z"/></svg>
-        </a></li>
-      </ul>
+        <ol class="timeline">
+          <li>
+            <span class="day">Day 1</span>
+            <div>
+              <h3>3 steps to go from zero to one with Fastify</h3>
+              <p>Create a route, access and validate request input, and connect to a real database.</p>
+            </div>
+          </li>
+          <li>
+            <span class="day">Day 2</span>
+            <div>
+              <h3>3 simple upgrades to scale</h3>
+              <p>Split your code using plugins, use encapsulation to isolate different parts of your application, and use decorators.</p>
+            </div>
+          </li>
+          <li>
+            <span class="day">Day 3</span>
+            <div>
+              <h3>3 mistakes most people make using Fastify</h3>
+              <p>…and how to fix them.</p>
+            </div>
+          </li>
+          <li>
+            <span class="day">Day 4</span>
+            <div>
+              <h3>3 essential Fastify plugins</h3>
+              <p>The plugins you should know and use in almost any application.</p>
+            </div>
+          </li>
+          <li>
+            <span class="day">Day 5</span>
+            <div>
+              <h3>3 hidden benefits of using Fastify</h3>
+              <p>Fastify is not just about code: unlock these 3 hidden benefits by learning it.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" id="testimonials">
+      <div class="wrap">
+        <p class="kicker">Kind words</p>
+        <h2>What people say about learning with Manuel</h2>
+        <div class="quotes">
+          <figure class="quote">
+            <blockquote>“Manuel and Fastify are an explosive couple: for the Codemotion conference in Milan 2023 he created a workshop that allowed us to learn in just 2 hours how to automate, thanks to a Telegram bot, the process of team retrospective archiving the data in Google Sheet.”</blockquote>
+            <figcaption>
+              <img src="assets/images/avatar-michela.jpg" width="56" height="56" alt="" loading="lazy">
+              <span><strong>Michela Bertaina</strong>Head of Community at Codemotion</span>
+            </figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>“Fastify is a true gem in the Node.js landscape: a framework that offers both rapid development and impressive performance.”</blockquote>
+            <figcaption>
+              <img src="assets/images/avatar-luciano.jpg" width="56" height="56" alt="" loading="lazy">
+              <span><strong>Luciano Mammino</strong>Author of “Node.js Design Patterns”</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTHOR -->
+    <section class="section alt" id="author">
+      <div class="wrap author">
+        <div class="author-photo">
+          <img src="assets/images/avatar-manuel.png" width="320" height="320" alt="Manuel Spigolon" loading="lazy">
+        </div>
+        <div>
+          <p class="kicker">About the author</p>
+          <h2>Hi, I’m Manuel 👋</h2>
+          <p>I have worked as a backend developer for 16+ years. Since 2019, I have been a core maintainer of Fastify and co-authored the <a href="https://a.co/d/7D0Nu2U">Fastify book</a> and the <a href="https://a.co/d/8D9ncyC">Node.js Cookbook</a>.</p>
+          <p>I also write about backend development at <a href="https://backend.cafe/">backend.cafe</a>. This mini-course condenses what I wish I knew when I started with Fastify.</p>
+          <ul class="icons">
+            <li><a href="https://x.com/ManuEomm" aria-label="Manuel on X">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a></li>
+            <li><a href="https://github.com/Eomm" aria-label="Manuel on GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
+            </a></li>
+            <li><a href="https://stackoverflow.com/users/3309466/manuel-spigolon?tab=profile" aria-label="Manuel on Stack Overflow">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.725 0l-1.72 1.277 6.39 8.588 1.716-1.277L15.725 0zm-3.94 3.418l-1.369 1.644 8.225 6.85 1.369-1.644-8.225-6.85zm-3.15 4.465l-.905 1.94 9.702 4.517.904-1.94-9.701-4.517zm-1.85 4.86l-.44 2.093 10.473 2.201.44-2.092-10.473-2.203zM1.89 15.47V24h19.19v-8.53h-2.133v6.397H4.021v-6.396H1.89zm4.265 2.133v2.13h10.66v-2.13H6.154Z"/></svg>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta" id="signup">
+      <div class="wrap cta-grid">
+        <img class="cover" src="assets/images/image01.jpg" width="500" height="500" alt="The Fastify Mini-Course: 5 concise lessons delivered daily, hands-on examples, key plugins explained, step-by-step project walkthrough" loading="lazy">
+        <div>
+          <h2>Ready to master Fastify?</h2>
+          <p>Get lesson #1 in your inbox within minutes. It’s free.</p>
+          <form class="kit-form stacked" action="https://app.kit.com/forms/7699810/subscriptions" method="post">
+            <label class="sr-only" for="cta-name">First name</label>
+            <input id="cta-name" type="text" name="fields[first_name]" placeholder="First name" autocomplete="given-name" maxlength="128">
+            <label class="sr-only" for="cta-email">Email address</label>
+            <input id="cta-email" type="email" name="email_address" placeholder="you@example.com" autocomplete="email" maxlength="128" required>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit">Send me lesson #1 <span aria-hidden="true">→</span></button>
+            <p class="form-error" role="alert" hidden></p>
+          </form>
+          <p class="fineprint">No spam. Unsubscribe with one click.</p>
+        </div>
+      </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Manuel Spigolon · <a href="https://backend.cafe/">backend.cafe</a> · <a href="https://github.com/Eomm/fastify-mini-course">Course code on GitHub</a></p>
+    </div>
+  </footer>
 
   <script src="assets/main.js" defer></script>
 </body>

@@ -42,13 +42,25 @@ for (const form of document.querySelectorAll('form.kit-form')) {
   })
 }
 
-// Minimal testimonials slideshow
-const slides = document.querySelectorAll('.slideshow img')
-if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let current = 0
-  setInterval(() => {
-    slides[current].classList.remove('active')
-    current = (current + 1) % slides.length
-    slides[current].classList.add('active')
-  }, 5000)
+// Footer year
+const year = document.getElementById('year')
+if (year) year.textContent = String(new Date().getFullYear())
+
+// Reveal sections on scroll
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const targets = document.querySelectorAll('.feature, .timeline li, .quote, .author > *, .cta-grid > *')
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in')
+        io.unobserve(entry.target)
+      }
+    }
+  }, { rootMargin: '0px 0px -10% 0px' })
+
+  targets.forEach((el, i) => {
+    el.classList.add('reveal')
+    el.style.transitionDelay = `${(i % 3) * 80}ms`
+    io.observe(el)
+  })
 }
