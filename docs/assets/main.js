@@ -48,7 +48,7 @@ if (year) year.textContent = String(new Date().getFullYear())
 
 // Reveal sections on scroll
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const targets = document.querySelectorAll('.feature, .timeline li, .quote, .author > *, .cta-grid > *')
+  const targets = document.querySelectorAll('.feature, .timeline li, .quote, .book, .author > *, .cta-grid > *')
   const io = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (entry.isIntersecting) {
